@@ -27,7 +27,7 @@ export const focus = ['AI', 'Software', 'UI/UX', 'Product', 'Business']
 
 export const about = {
   lead: 'I turn real problems into working digital products.',
-  body: ['I work on healthcare, energy and the environment, usually as part of a team that takes an idea from pitch to prototype.'],
+  body: ['Experienced in healthcare, energy and environmental projects, working with teams to take ideas from pitch to working prototype.'],
   facts: [
     { term: 'Studying', text: 'Computer Science, Universitas Udayana' },
     { term: 'Based in', text: 'Denpasar, Bali' },
@@ -179,8 +179,21 @@ export const projects = [
   },
 ]
 
-// Repositories you do not want recruiters to see, for example: ['test-repo']
-export const hiddenRepos = []
+// Only these GitHub repositories are shown, in this order. New ones stay hidden until you add them here.
+// repo: the exact name on GitHub. If it is deleted or made private, it disappears from the site by itself.
+export const repos = [
+  { repo: 'HomeWise', title: 'HomeWise', text: 'Decision support for buying a house' },
+  { repo: 'no-sisa', title: 'No Sisa', text: 'Cashier, stock and portion forecasts for restaurants' },
+  { repo: 'RespiroSens', title: 'RespiroSense', text: 'Breath analysis for respiratory screening' },
+  { repo: 'seismo', title: 'SEISMO', text: 'Live earthquake monitoring with BMKG and USGS data' },
+  { repo: 'DETEKS', title: 'DETEKS', text: 'Flags unusual medicine claims for BPJS verifiers' },
+  { repo: 'sigap', title: 'SIGAP', text: 'Safer driving routes from weather data and road reports' },
+  { repo: 'cultask-web', title: 'CulTask', text: 'Task training for people with intellectual disabilities' },
+  { repo: 'deteksi-kerusakan-logam-glcm', title: 'Metal Defect Detection', text: 'Finds metal surface damage with GLCM image features' },
+  { repo: 'Balinese-Grammar-Parser', title: 'Balinese Grammar Parser', text: 'Checks Balinese sentence structure with CFG and CNF' },
+  { repo: 'toxic-filter', title: 'Toxic Filter', text: 'Chrome extension that hides toxic words' },
+  { repo: 'harmoni', title: 'Harmoni', text: 'Waste management education for Bali' },
+]
 
 // certificate: file in /public/certificates. photo: file in /public/documentation.
 // A button only shows when the picture exists.
@@ -224,24 +237,25 @@ export const journey = [
   { when: 'Training', title: 'Fullstack Web Developer', place: 'Koding Akademi' },
 ]
 
-// level is your own estimate, from the previous website.
+// The projects under each skill come from the tech list of the projects above.
+// note: shown instead of the projects.
 export const skillCards = [
-  { name: 'HTML', category: 'Frontend', level: 90, icon: 'html5' },
-  { name: 'CSS', category: 'Frontend', level: 88, icon: 'css3' },
-  { name: 'JavaScript', category: 'Frontend', level: 82, icon: 'javascript' },
-  { name: 'React', category: 'Frontend', level: 80, icon: 'react' },
-  { name: 'Tailwind CSS', category: 'Frontend', level: 85, icon: 'tailwindcss' },
-  { name: 'Flask', category: 'Backend', level: 75, icon: 'flask' },
-  { name: 'Laravel', category: 'Backend', level: 72, icon: 'laravel' },
-  { name: 'C', category: 'Language', level: 70, icon: 'c' },
-  { name: 'PHP', category: 'Language', level: 60, icon: 'php' },
-  { name: 'Java', category: 'Language', level: 72, icon: 'java' },
-  { name: 'Python', category: 'Language', level: 78, icon: 'python' },
-  { name: 'MySQL', category: 'Database', level: 75, icon: 'mysql' },
-  { name: 'Firebase', category: 'Database', level: 75, icon: 'firebase' },
-  { name: 'React Native', category: 'Mobile', level: 50, icon: 'react' },
-  { name: 'Flutter', category: 'Mobile', level: 30, icon: 'flutter' },
-  { name: 'Figma', category: 'Design', level: 80, icon: 'figma' },
+  { name: 'HTML', category: 'Frontend', icon: 'html5' },
+  { name: 'CSS', category: 'Frontend', icon: 'css3' },
+  { name: 'JavaScript', category: 'Frontend', icon: 'javascript' },
+  { name: 'React', category: 'Frontend', icon: 'react' },
+  { name: 'Tailwind CSS', category: 'Frontend', icon: 'tailwindcss' },
+  { name: 'Flask', category: 'Backend', icon: 'flask' },
+  { name: 'Laravel', category: 'Backend', icon: 'laravel' },
+  { name: 'C', category: 'Language', icon: 'c' },
+  { name: 'PHP', category: 'Language', icon: 'php' },
+  { name: 'Java', category: 'Language', icon: 'java' },
+  { name: 'Python', category: 'Language', icon: 'python' },
+  { name: 'MySQL', category: 'Database', icon: 'mysql' },
+  { name: 'Firebase', category: 'Database', icon: 'firebase' },
+  { name: 'React Native', category: 'Mobile', icon: 'react' },
+  { name: 'Flutter', category: 'Mobile', icon: 'flutter', note: 'Learning' },
+  { name: 'Figma', category: 'Design', icon: 'figma' },
 ]
 export const skills = [...new Set(skillCards.map((s) => s.category))]
   .map((group) => ({ group, items: skillCards.filter((s) => s.category === group).map((s) => s.name) }))

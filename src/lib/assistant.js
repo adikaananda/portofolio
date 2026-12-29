@@ -58,7 +58,7 @@ const TOPICS = [
   { id: 'place', keys: ['where', 'live', 'lives', 'located', 'location', 'city', 'based', 'dimana', 'tinggal', 'asal', 'lokasi', 'kota', 'alamat'],
     en: () => `He is based in ${profile.location}.`, id_: () => 'Dia tinggal di Denpasar, Bali.' },
   { id: 'about', keys: ['who', 'about', 'yourself', 'introduce', 'adika', 'kadek', 'siapa', 'tentang', 'profil', 'ceritakan', 'perkenalkan'],
-    en: () => 'Kadek Adika Ananda Aryana is an Informatics undergraduate at Universitas Udayana, Bali. He builds AI and digital products in healthcare, infrastructure and sustainability, and has won 1st place at NEST UI 2026 and Badung Innovation Festival 2025.',
+    en: () => 'Kadek Adika Ananda Aryana is an Informatics undergraduate at Universitas Udayana, Bali. He builds digital solutions in healthcare, infrastructure and sustainability, and has won 1st place at NEST UI 2026 and Badung Innovation Festival 2025.',
     id_: () => 'Kadek Adika Ananda Aryana adalah mahasiswa Informatika Universitas Udayana, Bali. Dia membuat produk AI dan digital di bidang kesehatan, infrastruktur, dan lingkungan, serta meraih Juara 1 NEST UI 2026 dan Badung Innovation Festival 2025.', go: 'about' },
 ]
 

@@ -282,13 +282,17 @@ h1, h2, h3, .hero__line, .hero__card strong { word-spacing: 0.06em; }
 .skill h3, .skill p { grid-column: 1 / -1; }
 .skill h3 { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.0124em; }
 .skill p { color: var(--soft); font-size: 15px; }
-.skill__bar { align-self: center; height: 8px; margin-top: 12px; border-radius: 9px; background: rgb(var(--rgb) / 0.16); overflow: hidden; }
-.skill__bar i { display: block; height: 100%; border-radius: inherit; background: var(--btn); transform: scaleX(var(--level)); transform-origin: left; }
-.skill b { margin-top: 12px; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.skill { grid-template-rows: auto auto 1fr auto; }
+/* A line that draws itself, then a light keeps travelling along it. Same for every skill: it is not a score. */
+.skill__bar { position: relative; grid-column: 1 / -1; height: 6px; margin-top: 16px; border-radius: 9px; background: rgb(var(--rgb) / 0.16); overflow: hidden; }
+.skill__bar::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: rgb(var(--rgb) / 0.22); transform-origin: left; }
+.skill__bar i { position: absolute; inset: 0; width: 45%; border-radius: inherit; background: linear-gradient(90deg, transparent, var(--btn) 75%); transform: translateX(-110%); }
+.is-seen .skill__bar::before { animation: fill 1.1s var(--ease) backwards; animation-delay: calc(var(--i) * 45ms + 200ms); }
+.is-seen .skill__bar i { animation: travel 3.4s cubic-bezier(0.45, 0, 0.2, 1) infinite; animation-delay: calc(var(--i) * 130ms + 500ms); }
 @keyframes fill { from { transform: scaleX(0); } }
-.is-seen .skill__bar i { animation: fill 1.1s var(--ease) backwards; animation-delay: calc(var(--i) * 45ms + 200ms); }
-@media (hover: hover) { .skill:hover .skill__icon { scale: 1.1; rotate: -4deg; } .skill:hover .skill__bar i { animation: refill 0.9s var(--ease); } }
-@keyframes refill { from { transform: scaleX(0); } }
+@keyframes travel { 70%, 100% { transform: translateX(235%); } }
+@media (hover: hover) { .skill:hover .skill__icon { scale: 1.1; rotate: -4deg; } .skill:hover .skill__bar i { animation-name: travel-fast; animation-duration: 1.1s; animation-delay: 0s; } }
+@keyframes travel-fast { to { transform: translateX(235%); } }
 
 /* Projects */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 20px; }
@@ -377,7 +381,7 @@ h1, h2, h3, .hero__line, .hero__card strong { word-spacing: 0.06em; }
   .filter button { flex: none; }
     .win:nth-child(even) .win__image { order: 0; }
   .polaroid { width: min(78%, 340px); }
-  .skills__grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .skills__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .skill { padding: 16px; }
   .footer__grid { grid-template-columns: 1fr 1fr; }
   .footer nav ul { columns: 1; }
@@ -394,12 +398,12 @@ h1, h2, h3, .hero__line, .hero__card strong { word-spacing: 0.06em; }
   .head { padding: 14px 22px 16px; border-radius: 22px; margin-bottom: 24px; }
   .filter { margin-bottom: 18px; }
   .skills__grid { gap: 10px; }
-  .skill { grid-template-columns: 44px 1fr; align-items: center; gap: 0 12px; padding: 12px; border-radius: 16px; }
-  .skill__icon { grid-column: 1; grid-row: 1 / 3; width: 44px; height: 44px; margin: 0; border-radius: 12px; }
+  .skill { grid-template-columns: 44px minmax(0, 1fr); grid-template-rows: auto 1fr auto; align-items: center; gap: 0 12px; padding: 12px; border-radius: 16px; }
+  .skill__icon { grid-column: 1; grid-row: 1 / 3; align-self: start; width: 44px; height: 44px; margin: 0; border-radius: 12px; }
   .skill__icon img { width: 26px; height: 26px; }
   .skill h3 { grid-column: 2; font-size: 15px; line-height: 1.25; }
-  .skill__bar { grid-column: 2; margin-top: 7px; height: 6px; }
-  .skill b { display: none; }
+  .skill p { grid-column: 2; font-size: 13px; line-height: 1.35; align-self: start; }
+  .skill__bar { grid-column: 1 / -1; margin-top: 12px; height: 5px; align-self: end; }
   /* cards become a row to swipe */
   .cards { display: flex; gap: 14px; margin-inline: calc(var(--gutter) * -1); padding: 4px var(--gutter) 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
   .card { flex: 0 0 min(80vw, 330px); scroll-snap-align: start; }
@@ -534,3 +538,4 @@ h1, h2, h3, .hero__line, .hero__card strong { word-spacing: 0.06em; }
 
 /* The new theme opens as a circle from the switch */
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+@media (max-width: 360px) { .skill { grid-template-columns: 34px minmax(0, 1fr); gap: 0 9px; padding: 10px; } .skill__icon { width: 34px; height: 34px; border-radius: 10px; } .skill__icon img { width: 21px; height: 21px; } }

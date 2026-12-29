@@ -20,7 +20,7 @@ Folder `public/spline` adalah file pendukung pemutarnya, jangan dihapus.
 ## Mengubah isi
 
 Semua teks, project, prestasi, skill, dan foto galeri ada di `src/data/site.js`. Jawaban asisten mengikuti file yang sama.
-Repo GitHub diambil otomatis dari akun `adikaananda`. Untuk menyembunyikan repo, isi `hiddenRepos`.
+Repo GitHub diambil otomatis dari akun `adikaananda`. Hanya repo di daftar `repos` (`src/data/site.js`) yang tampil. Repo baru tidak muncul sampai kamu menambahkannya ke situ.
 
 ## CV
 

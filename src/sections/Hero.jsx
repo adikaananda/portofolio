@@ -6,6 +6,8 @@ import { focus, profile } from '../data/site'
 import { background } from '../lib/ui'
 
 const PHOTO = '/profile/adika.webp'
+// The browser picks the sharp version on large and high density screens.
+const SHARP = { srcSet: '/profile/adika.webp 927w, /profile/adika-hd.webp 1854w', sizes: '(max-width: 900px) 110vw, 900px' }
 
 // The portrait is monochrome. A round lens, like the glasses, shows the true colours.
 // It rests on the face, drifts slowly, and follows the pointer.
@@ -95,14 +97,14 @@ export default function Hero() {
       <div className="hero__figure" ref={figure}>
         <RobotIntro figure={figure}>
         <div className="hero__me">
-          <img className="hero__photo" src={PHOTO} width="927" height="1110" alt="Adika in a navy suit and round glasses, smiling" fetchPriority="high" />
-          <div className="hero__lens" ref={lens} aria-hidden="true"><img ref={inner} src={PHOTO} alt="" /></div>
+          <img className="hero__photo" src={PHOTO} {...SHARP} width="927" height="1110" alt="Adika in a navy suit and round glasses, smiling" fetchPriority="high" />
+          <div className="hero__lens" ref={lens} aria-hidden="true"><img ref={inner} src={PHOTO} {...SHARP} alt="" /></div>
         </div>
         </RobotIntro>
       </div>
       <div className="hero__copy">
         <p className="hero__status">Available for opportunities</p>
-        <p className="hero__line">I build AI and digital products for real problems.</p>
+        <p className="hero__line">I build digital solutions for real problems.</p>
         <p className="hero__sub">Informatics undergraduate at Universitas Udayana, Bali.</p>
         <div className="hero__actions">
           <a className="btn btn--light" href="#projects"><span className="roll" data-text="See projects"><span>See projects</span></span></a>

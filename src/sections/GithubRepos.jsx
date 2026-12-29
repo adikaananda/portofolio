@@ -1,18 +1,20 @@
 import { useEffect, useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
-import { hiddenRepos, profile } from '../data/site'
+import { profile, repos as picked } from '../data/site'
 
 const API = `https://api.github.com/users/${profile.github}/repos?per_page=100&sort=pushed`
-const KEY = `repos:${profile.github}`
+const KEY = `repos2:${profile.github}`
 
 // GitHub allows 60 anonymous requests an hour per visitor, so keep the answer for the session.
 async function load(signal) {
   try { const c = sessionStorage.getItem(KEY); if (c) return JSON.parse(c) } catch { /* storage off */ }
   const res = await fetch(API, { signal, headers: { Accept: 'application/vnd.github+json' } })
   if (!res.ok) throw new Error(`GitHub ${res.status}`)
-  const repos = (await res.json())
-    .filter((r) => !r.fork && !r.archived && !hiddenRepos.includes(r.name) && r.name !== profile.github)
-    .map(({ name, description, language, html_url, homepage, pushed_at }) => ({ name, description, language, html_url, homepage, pushed_at }))
+  const found = new Map((await res.json()).map((r) => [r.name.toLowerCase(), r]))
+  const repos = picked.flatMap(({ repo, title, text }) => {
+    const r = found.get(repo.toLowerCase())
+    return r ? [{ title, text, language: r.language === 'Jupyter Notebook' ? 'Python' : r.language, url: r.html_url, pushed: r.pushed_at }] : []
+  })
   try { sessionStorage.setItem(KEY, JSON.stringify(repos)) } catch { /* storage off */ }
   return repos
 }
@@ -33,18 +35,18 @@ export default function GithubRepos() {
   return (
     <div className="repos sheet">
       <div className="repos__head">
-        <h3>{shown?.length ? 'Latest on GitHub' : 'More code on GitHub'}</h3>
+        <h3>{shown?.length ? 'Selected code on GitHub' : 'More code on GitHub'}</h3>
         <a className="link" href={`https://github.com/${profile.github}`} target="_blank" rel="noreferrer">@{profile.github}</a>
       </div>
       {shown?.length > 0 && (
         <ul>
           {shown.map((r) => (
-            <li key={r.name}>
-              <a href={r.html_url} target="_blank" rel="noreferrer">
-                <strong>{r.name.replace(/[-_]+/g, ' ')}</strong>
-                <span>{r.description}</span>
+            <li key={r.url}>
+              <a href={r.url} target="_blank" rel="noreferrer">
+                <strong>{r.title}</strong>
+                <span>{r.text}</span>
                 <span className="muted">{r.language}</span>
-                <span className="muted">{date(r.pushed_at)}</span>
+                <span className="muted">{date(r.pushed)}</span>
                 <ArrowUpRight size={18} aria-hidden="true" />
               </a>
             </li>

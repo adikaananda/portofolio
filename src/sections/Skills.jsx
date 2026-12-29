@@ -1,8 +1,12 @@
 import { useState } from 'react'
 import Filter from '../components/Filter'
 import Head from '../components/Head'
-import { skillCards, skills } from '../data/site'
+import { projects, skillCards, skills } from '../data/site'
 import { background, tilt, useSeen } from '../lib/ui'
+
+// Proof instead of a score: where the skill was used.
+const usedIn = ({ name, category, note }) =>
+  note ?? (projects.filter((p) => p.tech.includes(name)).slice(0, 2).map((p) => p.title).join(', ') || category)
 
 const options = ['All', ...skills.map((s) => s.group)]
 
@@ -18,11 +22,11 @@ export default function Skills() {
         <Filter label="Filter skills" options={options} value={group} onChange={setGroup} />
         <ul className={seen ? 'skills__grid is-seen' : 'skills__grid'} ref={ref} key={group}>
           {shown.map((s, i) => (
-            <li className="skill tilt" key={s.name} style={{ '--i': i, '--level': s.level / 100 }} {...tilt}>
+            <li className="skill tilt" key={s.name} style={{ '--i': i }} {...tilt}>
               <span className="skill__icon"><img src={`/skills/${s.icon}.svg`} alt="" width="40" height="40" loading="lazy" /></span>
               <h3>{s.name}</h3>
-              <div className="skill__bar" role="img" aria-label={`Proficiency ${s.level}%`}><i /></div>
-              <b aria-hidden="true">{s.level}%</b>
+              <p>{usedIn(s)}</p>
+              <div className="skill__bar" aria-hidden="true"><i /></div>
             </li>
           ))}
         </ul>
